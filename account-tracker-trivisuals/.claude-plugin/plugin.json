@@ -1,0 +1,1 @@
+{ "name": "account-tracker-trivisuals", "version": "0.1.0", "description": "Live band above the prompt: Claude plan limits, reset countdowns, context and Kling credits", "types": "./types/index.d.ts" }
