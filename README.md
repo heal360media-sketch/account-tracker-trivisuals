@@ -13,3 +13,13 @@ Two Claude Code mods that show a live band above the prompt. Install one, or bot
 ```
 
 In the desktop app: click + next to the prompt box, then Plugins, Add marketplace with `heal360media-sketch/account-tracker-trivisuals`, then Add plugin.
+
+## Generic option
+
+- **universal-balance-band**: shows the balances of services you add yourself (name, URL, and key). Nothing is preset, and your keys stay on your machine. See its folder README for setup.
+
+Install it with:
+
+```
+/plugin install universal-balance-band --marketplace heal360media-sketch/account-tracker-trivisuals
+```

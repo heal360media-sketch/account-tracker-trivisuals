@@ -1,0 +1,17 @@
+{
+  "name": "universal-balance-band",
+  "version": "0.1.0",
+  "description": "Shows the credit balances you add, from your own services, above the prompt",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "services": {
+      "type": "string",
+      "title": "Services to show",
+      "description": "JSON list. Each item: {\"label\",\"url\",\"header\",\"path\",\"keySlot\":1|2|3,\"prefix\"?,\"unit\"?}. url returns JSON; path is the dotted field holding the balance.",
+      "default": "[]"
+    },
+    "key_1": { "type": "string", "title": "API key 1", "description": "Key for the service with keySlot 1", "sensitive": true, "default": "" },
+    "key_2": { "type": "string", "title": "API key 2", "description": "Key for the service with keySlot 2", "sensitive": true, "default": "" },
+    "key_3": { "type": "string", "title": "API key 3", "description": "Key for the service with keySlot 3", "sensitive": true, "default": "" }
+  }
+}

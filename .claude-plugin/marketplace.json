@@ -11,6 +11,11 @@
       "name": "tracker-band",
       "source": "./tracker-band",
       "description": "Simple band above the prompt: Claude 5-hour and weekly limits plus Kling and KIE credits"
+    },
+    {
+      "name": "universal-balance-band",
+      "source": "./universal-balance-band",
+      "description": "Credit balances from the services you add, shown above the prompt. Nothing is preset."
     }
   ]
 }
