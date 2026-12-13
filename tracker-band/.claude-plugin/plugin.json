@@ -1,6 +1,0 @@
-{
-  "name": "tracker-band",
-  "version": "0.1.0",
-  "description": "Shows Claude 5-hour and weekly limits plus Kling and KIE credits above the chat box",
-  "types": "./types/index.d.ts"
-}

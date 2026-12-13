@@ -1,25 +1,13 @@
-# account-tracker-trivisuals
+# universal-balance-band
 
-Two Claude Code mods that show a live band above the prompt. Install one, or both, depending on how much detail you want.
-
-- **account-tracker-trivisuals**: detailed. Claude plan limits (5-hour and weekly), reset countdowns, context usage, and Kling credits.
-- **tracker-band**: simple. Claude 5-hour and weekly limits as bars, plus Kling and KIE credits.
+A Claude Code mod that shows credit balances from services you choose, in a line above the chat prompt. Nothing is preset: you name each service, its balance URL, and the field that holds the balance. Your keys stay on your machine and are sent only to the service they belong to.
 
 ## Install
 
 ```
-/plugin install account-tracker-trivisuals --marketplace heal360media-sketch/account-tracker-trivisuals
-/plugin install tracker-band --marketplace heal360media-sketch/account-tracker-trivisuals
+/plugin install universal-balance-band --marketplace heal360media-sketch/account-tracker-trivisuals
 ```
 
 In the desktop app: click + next to the prompt box, then Plugins, Add marketplace with `heal360media-sketch/account-tracker-trivisuals`, then Add plugin.
 
-## Generic option
-
-- **universal-balance-band**: shows the balances of services you add yourself (name, URL, and key). Nothing is preset, and your keys stay on your machine. See its folder README for setup.
-
-Install it with:
-
-```
-/plugin install universal-balance-band --marketplace heal360media-sketch/account-tracker-trivisuals
-```
+See the mod's own README for the setup fields.
