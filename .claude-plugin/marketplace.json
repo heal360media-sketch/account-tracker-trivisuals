@@ -5,7 +5,12 @@
     {
       "name": "account-tracker-trivisuals",
       "source": "./account-tracker-trivisuals",
-      "description": "Live band above the prompt: Claude plan limits, reset countdowns, context and Kling credits"
+      "description": "Detailed band above the prompt: Claude plan limits, reset countdowns, context and Kling credits"
+    },
+    {
+      "name": "tracker-band",
+      "source": "./tracker-band",
+      "description": "Simple band above the prompt: Claude 5-hour and weekly limits plus Kling and KIE credits"
     }
   ]
 }
