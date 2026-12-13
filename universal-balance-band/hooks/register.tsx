@@ -34,6 +34,18 @@ const rows = atom(
   [] as ServiceRow[],
 )
 
+// Labels the person chose to hide from the band.
+const hidden = atom(
+  { plugin: 'universal-balance-band', key: 'hidden' } as const,
+  [] as string[],
+)
+
+// Whether the settings toggles are open.
+const isOpen = atom(
+  { plugin: 'universal-balance-band', key: 'isOpen' } as const,
+  false,
+)
+
 function parseServices(raw: string): Service[] {
   try {
     const parsed: unknown = JSON.parse(raw)
@@ -94,10 +106,11 @@ async function refreshAll(
 export const register: Register = (on, options) => {
   const opts = options as unknown as Options
   const services = parseServices(opts.services ?? '[]')
-  const keyFor = (slot: 1 | 2 | 3): string =>
-    slot === 1 ? (opts.key_1 ?? '') : slot === 2 ? (opts.key_2 ?? '') : (opts.key_3 ?? '')
-
-  const keys = { 1: keyFor(1), 2: keyFor(2), 3: keyFor(3) }
+  const keys = {
+    1: opts.key_1 ?? '',
+    2: opts.key_2 ?? '',
+    3: opts.key_3 ?? '',
+  }
 
   on('session.start', async ($, e, next) => {
     const fresh = await refreshAll($, services, keys)
@@ -112,14 +125,44 @@ export const register: Register = (on, options) => {
   })
 
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
-    const list = await read($, rows)
-    if (list.length === 0) {
+    if (services.length === 0) {
       return next(e)
     }
-    const { Box, Text } = $.ui.resolve(e)
+    const list = await read($, rows)
+    const off = await read($, hidden)
+    const open = await read($, isOpen)
+    const { Box, Text, Button } = $.ui.resolve(e)
+
+    const shown = list.filter(r => !off.includes(r.label))
+    const line = shown.length
+      ? shown.map(r => `${r.label}: ${r.text}`).join(' · ')
+      : 'all services hidden'
+
     return (
       <Box>
-        <Text dimColor>{list.map(r => `${r.label}: ${r.text}`).join(' · ')}</Text>
+        <Box>
+          <Text dimColor>{line}</Text>
+          <Button
+            key="settings"
+            label={open ? 'Done' : 'Settings'}
+            onPress={() => update($, isOpen, o => !o)}
+          />
+        </Box>
+        {open
+          ? services.map(s => (
+              <Button
+                key={s.label}
+                label={`${off.includes(s.label) ? 'Show' : 'Hide'} ${s.label}`}
+                onPress={() =>
+                  update($, hidden, cur =>
+                    cur.includes(s.label)
+                      ? cur.filter(x => x !== s.label)
+                      : [...cur, s.label],
+                  )
+                }
+              />
+            ))
+          : null}
       </Box>
     )
   })
